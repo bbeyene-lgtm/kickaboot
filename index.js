@@ -1,7 +1,7 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
-const { isValidStateAbbreviation } = require('usa-state-validator');
+
 const dotenv = require('dotenv');
 
 const app = express();
@@ -17,13 +17,13 @@ const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
 app.get('/', (req, res) => {
-  res.sendFile('public/Customers.html', { root: __dirname });
+  res.sendFile('public/index.html', { root: __dirname });
 });
 
-app.get('/customers', async (req, res) => {
-  console.log('Attempting to get all Customers');
+app.get('/api/favorites', async (req, res) => {
+  console.log('Attempting to get all saved matches');
 
-  const { data, error } = await supabase.from('customer').select();
+  const { data, error } = await supabase.from('favorites').select();
 
   if (error) {
     console.log(`Error: ${JSON.stringify(error)}`);
@@ -37,32 +37,33 @@ app.get('/customers', async (req, res) => {
   }
 });
 
-app.post('/customer', async (req, res) => {
-  console.log('Attempting to add Customer');
+app.post('/api/favorites', async (req, res) => {
+  console.log('Attempting to add Favorite');
   console.log(`Request: ${JSON.stringify(req.body)}`);
 
-  const firstName = req.body.firstName;
-  const lastName = req.body.lastName;
-  const state = req.body.state;
-
-  if (!isValidStateAbbreviation(state)) {
-    console.log(`State: ${state} is Invalid`);
-    res.statusCode = 400;
-    res.json({
-      message: `${state} is not a valid 2 Letter Abbreviation for a state`,
+ const matchId = req.body.matchId;
+const homeTeam = req.body.homeTeam;
+const awayTeam = req.body.awayTeam;
+const league = req.body.league;
+const matchDate = req.body.matchDate;
+  
+  if (!matchId || !homeTeam || !awayTeam || !league || !matchDate) {
+    return res.status(400).json({
+        message: 'Missing required match information'
     });
-    return;
-  }
+}
 
   const { data, error } = await supabase
-    .from('customer')
+    .from('favorites')
     .insert([
-      {
-        customer_first_name: firstName,
-        customer_last_name: lastName,
-        customer_state: state,
-      },
-    ])
+  {
+    match_id: matchId,
+    home_team: homeTeam,
+    away_team: awayTeam,
+    league: league,
+    match_date: matchDate,
+  },
+])
     .select();
 
   if (error) {
