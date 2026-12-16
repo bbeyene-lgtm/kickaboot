@@ -78,6 +78,21 @@ const matchDate = req.body.matchDate;
   }
 });
 
+  app.get('/api/matches', async (req, res) => {
+
+const response = await fetch(
+    'https://soccer.highlightly.net/matches?leagueId=33973&season=2026',
+    {
+        headers: {
+            'x-rapidapi-key': process.env.HIGHLIGHTLY_API_KEY
+        }
+    }
+);
+const data = await response.json();
+
+res.json(data);
+});
+
 app.listen(port, () => {
   console.log(`App is available on port: ${port}`);
 });
