@@ -1,25 +1,38 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Our Customers!</title>
-    <script src="Customers.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kickaboot | Favorites</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <h1>Our Customers!</h1>
-    <form onsubmit="createCustomer(); return false;">
-        <label for="firstName">First Name:</label>
-        <input type="text" id="firstName" required>
-        <br>
-        <label for="lastName">Last Name:</label>
-        <input type="text" id="lastName" required>
-        <br>
-        <label for="state">State:</label>
-        <input type="text" id="state" maxlength="2" required>
-        <br>
-        <br>
-        <input type="submit" name="Add Customer">
-    </form>
-</body>
 
+    <nav>
+        <h1>Kickaboot</h1>
+        <a href="index.html">Home</a>
+        <a href="matches.html">Matches</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="favorites.html">Favorites</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <main class="favorites-container">
+
+        <h1>My Favorites</h1>
+
+        <p>View all your saved football matches in one place.</p>
+
+        <div id="favorites-list"></div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Kickaboot. All rights reserved.</p>
+    </footer>
+
+    <script src="favorites.js"></script>
+
+</body>
 </html>

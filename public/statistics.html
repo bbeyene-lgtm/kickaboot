@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kickaboot | Statistics</title>
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.5/css/dataTables.dataTables.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.datatables.net/2.3.5/js/dataTables.min.js"></script>
+</head>
+<body>
+
+    <nav>
+        <h1>Kickaboot</h1>
+        <a href="index.html">Home</a>
+        <a href="matches.html">Matches</a>
+        <a href="statistics.html">Statistics</a>
+        <a href="favorites.html">Favorites</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <main class="statistics-container">
+
+    <h1>Football Statistics</h1>
+    <p>Explore football data and match statistics.</p>
+
+    <div class="statistics-summary">
+
+        <div class="stat-card">
+            <h2>Total Matches</h2>
+            <p id="total-matches">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>Completed Matches</h2>
+            <p id="completed-matches">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>Upcoming Matches</h2>
+            <p id="upcoming-matches">0</p>
+        </div>
+
+    </div>
+
+    <div class="chart-container">
+        <h2>Match Status Distribution</h2>
+        <canvas id="matchStatusChart"></canvas>
+    </div>
+
+    <section class="table-container">
+
+    <h2>Football Match Data</h2>
+
+    <table id="matchesTable">
+
+        <thead>
+            <tr>
+                <th>Home Team</th>
+                <th>Away Team</th>
+                <th>League</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="matches-table-body">
+        </tbody>
+
+    </table>
+
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Kickaboot. All rights reserved.</p>
+</footer>
+
+<script src="statistics.js"></script>
+
+</body>
+</html>

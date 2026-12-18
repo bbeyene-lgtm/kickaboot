@@ -1,0 +1,387 @@
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    background-color: #101010;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+nav {
+    background-color: #1e1e1e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 15px 40px;
+    border-bottom: 2px solid #d4af37;
+}
+
+nav h1 {
+    color: #d4af37;
+    font-size: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px;
+}
+
+nav a:hover {
+    color: #d4af37;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #101010, #292929);
+}
+
+.hero h1 {
+    font-size: 48px;
+    color: #d4af37;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #b3b3b3;
+    max-width: 700px;
+    margin: 0 auto 35px;
+    line-height: 1.6;
+}
+
+.explore-button {
+    display: inline-block;
+    background-color: #d4af37;
+    color: #101010;
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.explore-button:hover {
+    background-color: #f1ce63;
+}
+
+
+.featured-leagues {
+    padding: 40px;
+    text-align: center;
+}
+
+.featured-leagues h2 {
+    color: #d4af37;
+    margin-bottom: 30px;
+}
+
+.league-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.league-card {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 30px 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.league-card:hover {
+    border-color: #d4af37;
+    transform: translateY(-5px);
+}
+
+footer {
+    background-color: #1e1e1e;
+    text-align: center;
+    color: #b3b3b3;
+    padding: 20px;
+    margin-top: 40px;
+    border-top: 1px solid #d4af37;
+}
+
+.team img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+.matches-container {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.matches-container h1 {
+    color: #d4af37;
+    font-size: 36px;
+}
+
+.matches-container > p {
+    color: #b3b3b3;
+    margin-bottom: 30px;
+}
+#matches-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+.match-card {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.match-card:hover {
+    border-color: #d4af37;
+    transform: translateY(-4px);
+}
+
+.match-card p {
+    color: #b3b3b3;
+    font-size: 14px;
+    margin: 10px 0;
+}
+.match-teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.team {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.team img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.team h3 {
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.versus {
+    color: #d4af37;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.favorite-button {
+    background-color: transparent;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    border-radius: 6px;
+    padding: 12px;
+    width: 100%;
+    margin-top: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.favorite-button:hover {
+    background-color: #d4af37;
+    color: #101010;
+}
+
+.favorites-container {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.favorites-container h1 {
+    color: #d4af37;
+}
+
+#favorites-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.favorite-card {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.favorite-card h2 {
+    color: #d4af37;
+    font-size: 20px;
+}
+
+.favorite-card p {
+    color: #b3b3b3;
+}
+
+.favorite-card:hover {
+    border-color: #d4af37;
+    transform: translateY(-4px);
+}
+
+.statistics-container {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.statistics-container h1 {
+    color: #d4af37;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.statistics-container > p {
+    color: #b3b3b3;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+
+.statistics-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 30px 0;
+}
+
+
+.stat-card {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.stat-card h2 {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.stat-card p {
+    color: #d4af37;
+    font-size: 36px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.stat-card:hover {
+    border-color: #d4af37;
+    transform: translateY(-4px);
+}
+
+
+.chart-container {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.chart-container h2 {
+    color: #d4af37;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+}
+
+
+@media (max-width: 900px) {
+    .statistics-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .statistics-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .statistics-container {
+        padding: 15px;
+    }
+
+    .chart-container {
+        padding: 15px;
+    }
+
+    .statistics-container h1 {
+        font-size: 28px;
+    }
+}
+
+/* Football Match Data Table */
+
+.table-container {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 40px 0;
+    overflow-x: auto;
+}
+
+.table-container h2 {
+    color: #d4af37;
+    margin-bottom: 25px;
+}
+
+#matchesTable {
+    width: 100%;
+    color: white;
+}
+
+#matchesTable thead {
+    background-color: #292929;
+    color: #d4af37;
+}
+
+#matchesTable td {
+    padding: 15px;
+    border-bottom: 1px solid #333;
+}
+
+.dt-container {
+    color: #b3b3b3;
+}
+
+.dt-container input,
+.dt-container select {
+    background-color: #292929;
+    color: white;
+    border: 1px solid #d4af37;
+    border-radius: 5px;
+    padding: 8px;
+}
